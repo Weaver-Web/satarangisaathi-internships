@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Opportunities 2026 — Satarangisaathi Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --r: #FF4D6D;
+    --o: #FF9500;
+    --y: #FFD60A;
+    --g: #2DC653;
+    --b: #0496FF;
+    --v: #B14AED;
+    --bg: #080810;
+    --surface: #0F0F1A;
+    --card: #111120;
+    --border: rgba(255,255,255,0.07);
+    --text: #F5F3FF;
+    --muted: #7A7890;
+    --soft: #C8C5E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Fraunces', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── BACKGROUND MESH ── */
+  .bg-mesh {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .bg-mesh::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -20%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(177,74,237,0.12) 0%, transparent 70%);
+    animation: driftA 20s ease-in-out infinite alternate;
+  }
+  .bg-mesh::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(4,150,255,0.10) 0%, transparent 70%);
+    animation: driftB 25s ease-in-out infinite alternate;
+  }
+  @keyframes driftA {
+    to { transform: translate(10%, 15%) scale(1.1); }
+  }
+  @keyframes driftB {
+    to { transform: translate(-8%, -12%) scale(1.15); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 100px 32px 80px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: rgba(255,255,255,0.025);
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--v));
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    color: var(--text);
+    position: relative;
+  }
+
+  .hero-headline .word-color {
+    display: block;
+    background: linear-gradient(90deg, var(--r) 0%, var(--o) 16%, var(--y) 32%, var(--g) 48%, var(--b) 66%, var(--v) 84%, var(--r) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 21px);
+    color: var(--soft);
+    max-width: 560px;
+    margin: 28px auto 36px;
+    line-height: 1.65;
+    opacity: 0.85;
+  }
+
+  .hero-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+  .badge-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge-filled {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--soft);
+  }
+
+  /* ── PRIDE DIVIDER ── */
+  .pride-rule {
+    display: flex;
+    height: 3px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .pride-rule span {
+    flex: 1;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; padding: 0 16px; }
+  }
+
+  /* ── CARD ── */
+  .jd-card {
+    background: var(--card);
+    padding: 48px 44px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+  }
+
+  /* Rounded corners only on outside edges */
+  .jd-card:nth-child(1) { border-radius: 24px 0 0 0; }
+  .jd-card:nth-child(2) { border-radius: 0 24px 0 0; }
+  .jd-card:nth-child(3) { border-radius: 0 0 0 24px; }
+  .jd-card:nth-child(4) { border-radius: 0 0 24px 0; }
+
+  @media (max-width: 800px) {
+    .jd-card:nth-child(n) { border-radius: 20px; }
+    .grid { gap: 16px; }
+  }
+
+  /* Accent border top */
+  .jd-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    opacity: 0.9;
+    transition: height 0.3s ease, opacity 0.3s ease;
+  }
+
+  .jd-card:hover::before { height: 4px; opacity: 1; }
+
+  .card-photography::before { background: linear-gradient(90deg, var(--b), var(--v)); }
+  .card-advocacy::before    { background: linear-gradient(90deg, var(--r), var(--o)); }
+  .card-events::before      { background: linear-gradient(90deg, var(--y), var(--g)); }
+  .card-social::before      { background: linear-gradient(90deg, var(--v), var(--r)); }
+
+  /* Ambient glow on hover */
+  .jd-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .card-photography::after { background: radial-gradient(ellipse at 50% 0%, rgba(4,150,255,0.08) 0%, transparent 65%); }
+  .card-advocacy::after    { background: radial-gradient(ellipse at 50% 0%, rgba(255,77,109,0.08) 0%, transparent 65%); }
+  .card-events::after      { background: radial-gradient(ellipse at 50% 0%, rgba(255,214,10,0.07) 0%, transparent 65%); }
+  .card-social::after      { background: radial-gradient(ellipse at 50% 0%, rgba(177,74,237,0.08) 0%, transparent 65%); }
+
+  .jd-card:hover::after { opacity: 1; }
+  .jd-card:hover { background: #131325; }
+
+  /* Card number */
+  .card-num {
+    position: absolute;
+    top: 40px; right: 44px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    opacity: 0.04;
+    color: #fff;
+    user-select: none;
+    transition: opacity 0.3s;
+  }
+  .jd-card:hover .card-num { opacity: 0.07; }
+
+  .role-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  .card-photography .role-tag { color: var(--b); }
+  .card-advocacy    .role-tag { color: var(--r); }
+  .card-events      .role-tag { color: var(--y); }
+  .card-social      .role-tag { color: var(--v); }
+
+  .jd-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.0;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .tagline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 28px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+
+  /* Pills */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    padding: 5px 11px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--soft);
+    letter-spacing: 0.3px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .card-photography .pill:hover { background: rgba(4,150,255,0.1); border-color: rgba(4,150,255,0.3); }
+  .card-advocacy    .pill:hover { background: rgba(255,77,109,0.1); border-color: rgba(255,77,109,0.3); }
+  .card-events      .pill:hover { background: rgba(255,214,10,0.1); border-color: rgba(255,214,10,0.3); }
+  .card-social      .pill:hover { background: rgba(177,74,237,0.1); border-color: rgba(177,74,237,0.3); }
+
+  /* List */
+  .list-items {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .list-items li {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 13.5px;
+    color: var(--soft);
+    padding: 8px 0 8px 22px;
+    position: relative;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .list-items li:last-child { border-bottom: none; }
+
+  .list-items li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    opacity: 0.35;
+  }
+
+  .card-photography .list-items li::before { color: var(--b); }
+  .card-advocacy    .list-items li::before { color: var(--r); }
+  .card-events      .list-items li::before { color: var(--y); }
+  .card-social      .list-items li::before { color: var(--v); }
+
+  /* Perks */
+  .perks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+    margin-bottom: 20px;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border-radius: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    letter-spacing: 0.5px;
+  }
+
+  .perk-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Apply strip */
+  .apply-strip {
+    margin-top: auto;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    letter-spacing: 0.3px;
+  }
+
+  .apply-strip strong {
+    color: var(--soft);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 48px 32px 80px;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.9;
+  }
+
+  footer::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin-bottom: 48px;
+  }
+
+  .footer-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--v));
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 6s linear infinite;
+    margin-bottom: 16px;
+  }
+
+  footer p {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer p strong {
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  .footer-legal {
+    margin-top: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(122,120,144,0.45);
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+
+  /* ── APPLY BUTTON ── */
+  .apply-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #25D366;
+    color: #fff;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .apply-btn:hover { background: #1ebe5d; transform: translateY(-1px); }
+  .apply-btn:active { transform: translateY(0); }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #13131f;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 18px; right: 20px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #25D366;
+    margin-bottom: 6px;
+  }
+
+  .modal h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .field-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .field-input, .field-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-input:focus, .field-textarea:focus {
+    border-color: #25D366;
+  }
+  .field-input::placeholder, .field-textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .modal-submit {
+    width: 100%;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
+  }
+  .modal-submit:hover { background: #1ebe5d; transform: translateY(-1px); }
+  .modal-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+    opacity: 0.6;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero > *:nth-child(4) { animation-delay: 0.35s; }
+
+  .jd-card {
+    animation: fadeUp 0.7s ease both;
+  }
+  .jd-card:nth-child(1) { animation-delay: 0.4s; }
+  .jd-card:nth-child(2) { animation-delay: 0.5s; }
+  .jd-card:nth-child(3) { animation-delay: 0.6s; }
+  .jd-card:nth-child(4) { animation-delay: 0.7s; }
+
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    Satarangisaathi Foundation &nbsp;·&nbsp; Volunteer Internship Programme 2026
+  </div>
+
+  <h1 class="hero-headline">
+    Build<br>
+    <span class="word-color">Something</span><br>
+    That Matters
+  </h1>
+
+  <p class="hero-sub">
+    Four open roles for freshers passionate about queer rights,
+    storytelling &amp; community. Real work. Real impact. On your own terms.
+  </p>
+
+  <div class="hero-badges">
+    <span class="badge badge-outline">3-Month Programme</span>
+    <span class="badge badge-filled">✦ Volunteer · Unpaid</span>
+    <span class="badge badge-outline">Experience Letter Issued</span>
+    <span class="badge badge-outline">Open to All Backgrounds</span>
+  </div>
+</div>
+
+<!-- Pride rule -->
+<div class="pride-rule">
+  <span style="background:var(--r)"></span>
+  <span style="background:var(--o)"></span>
+  <span style="background:var(--y)"></span>
+  <span style="background:var(--g)"></span>
+  <span style="background:var(--b)"></span>
+  <span style="background:var(--v)"></span>
+</div>
+
+<!-- ── GRID ── -->
+<div class="grid">
+
+  <!-- 1. Photography & Video Editing -->
+  <div class="jd-card card-photography">
+    <div class="card-num">01</div>
+    <p class="role-tag">📸 Visual Storytelling</p>
+    <h2>Photography &amp;<br>Video Editing 🎞️</h2>
+    <p class="tagline">"Every protest, every pride march, every quiet gathering — you'll make sure it's never forgotten."</p>
+    <div class="divider"></div>
+
+    <p class="section-label">Skills we're looking for</p>
+    <div class="pill-group">
+      <span class="pill">DSLR / Mobile Photography</span>
+      <span class="pill">Adobe Premiere / CapCut</span>
+      <span class="pill">DaVinci Resolve</span>
+      <span class="pill">Canva / Photoshop Basics</span>
+      <span class="pill">Reels & Short-form Video</span>
+      <span class="pill">Colour Grading (a plus)</span>
+    </div>
+
+    <p class="section-label">What you'll do</p>
+    <ul class="list-items">
+      <li>Shoot photos and videos at community events, campaigns, and awareness drives</li>
+      <li>Edit short-form reels, testimonial videos, and documentary-style clips</li>
+      <li>Build and maintain a visual archive of the NGO's journey and milestones</li>
+      <li>Create thumbnail graphics and visual assets for campaigns</li>
+      <li>Collaborate with the social media team on visual narratives</li>
+      <li>Assist in live coverage of Pride events, panels, and rallies</li>
+    </ul>
+
+    <p class="section-label">Who should apply</p>
+    <ul class="list-items">
+      <li>Freshers or final-year students from media, design, journalism, or any background</li>
+      <li>A portfolio (even a personal Instagram or YouTube) — formal training not required</li>
+      <li>Comfortable at in-person events in the city on weekends occasionally</li>
+    </ul>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-dot" style="background:var(--b)"></span> Experience Letter</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--v)"></span> Completion Certificate</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--g)"></span> Portfolio Credits</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--o)"></span> LOR on merit</div>
+    </div>
+
+    <div class="apply-strip">
+      <span>Duration: <strong>3 months</strong></span>
+      <span>Mode: <strong>Hybrid</strong></span>
+      <span>Stipend: <strong>Volunteer</strong></span>
+      <button class="apply-btn" onclick="openModal('Photography & Video Editing')">Apply Now 💬</button>
+    </div>
+  </div>
+
+  <!-- 2. Advocacy Intern -->
+  <div class="jd-card card-advocacy">
+    <div class="card-num">02</div>
+    <p class="role-tag">✊ Rights & Policy</p>
+    <h2>Advocacy &amp;<br>Research 📢</h2>
+    <p class="tagline">"Laws change because someone cared enough to read them, question them, and speak up loudly."</p>
+    <div class="divider"></div>
+
+    <p class="section-label">Skills we're looking for</p>
+    <div class="pill-group">
+      <span class="pill">Research & Report Writing</span>
+      <span class="pill">Policy & Legal Awareness</span>
+      <span class="pill">Public Speaking</span>
+      <span class="pill">Community Outreach</span>
+      <span class="pill">English & Regional Language Writing</span>
+    </div>
+
+    <p class="section-label">What you'll do</p>
+    <ul class="list-items">
+      <li>Research LGBTQIA+ policies, judgements, and legislative updates at state and national level</li>
+      <li>Draft advocacy briefs, press statements, and open letters on queer rights issues</li>
+      <li>Assist in preparing petitions, complaints, and representation documents</li>
+      <li>Conduct community needs assessments and compile findings into accessible reports</li>
+      <li>Represent the NGO at forums, panels, and solidarity events</li>
+      <li>Support awareness campaigns in colleges, hospitals, or workplaces</li>
+    </ul>
+
+    <p class="section-label">Who should apply</p>
+    <ul class="list-items">
+      <li>Students from law, social work, sociology, political science, or humanities</li>
+      <li>Anyone with a genuine interest in human rights — legal background not mandatory</li>
+      <li>Strong writer or speaker who's unafraid to challenge the status quo</li>
+    </ul>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-dot" style="background:var(--r)"></span> Experience Letter</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--o)"></span> Completion Certificate</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--y)"></span> Networking Access</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--g)"></span> LOR on merit</div>
+    </div>
+
+    <div class="apply-strip">
+      <span>Duration: <strong>3 months</strong></span>
+      <span>Mode: <strong>Hybrid</strong></span>
+      <span>Stipend: <strong>Volunteer</strong></span>
+      <button class="apply-btn" onclick="openModal('Advocacy & Research')">Apply Now 💬</button>
+    </div>
+  </div>
+
+  <!-- 3. Event Management -->
+  <div class="jd-card card-events">
+    <div class="card-num">03</div>
+    <p class="role-tag">🎪 Community & Events</p>
+    <h2>Event<br>Management 🎉</h2>
+    <p class="tagline">"A safe space doesn't build itself. Someone shows up early, plans hard, and makes sure everyone belongs."</p>
+    <div class="divider"></div>
+
+    <p class="section-label">Skills we're looking for</p>
+    <div class="pill-group">
+      <span class="pill">Event Planning Basics</span>
+      <span class="pill">Vendor & Volunteer Coordination</span>
+      <span class="pill">Google Sheets / Excel</span>
+      <span class="pill">Communication & Logistics</span>
+      <span class="pill">Budgeting Awareness</span>
+    </div>
+
+    <p class="section-label">What you'll do</p>
+    <ul class="list-items">
+      <li>Help plan and coordinate queer community events — pride marches, support circles, workshops, fundraisers</li>
+      <li>Liaise with venues, vendors, speakers, and volunteers to ensure smooth execution</li>
+      <li>Manage event RSVPs, attendance tracking, and post-event feedback surveys</li>
+      <li>Create run-of-show documents, checklists, and timelines for each event</li>
+      <li>Oversee on-ground coordination and troubleshooting on event day</li>
+      <li>Maintain records of partnerships, contacts, and resource lists</li>
+    </ul>
+
+    <p class="section-label">Who should apply</p>
+    <ul class="list-items">
+      <li>Students from event management, hospitality, mass comm, management, or any field</li>
+      <li>Highly organised, calm under pressure, and a natural at getting people together</li>
+      <li>Available to commit on weekends or evenings when events are scheduled</li>
+    </ul>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-dot" style="background:var(--y)"></span> Experience Letter</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--g)"></span> Completion Certificate</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--b)"></span> Hands-on Event Credits</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--r)"></span> LOR on merit</div>
+    </div>
+
+    <div class="apply-strip">
+      <span>Duration: <strong>3 months</strong></span>
+      <span>Mode: <strong>In-person + Remote</strong></span>
+      <span>Stipend: <strong>Volunteer</strong></span>
+      <button class="apply-btn" onclick="openModal('Event Management')">Apply Now 💬</button>
+    </div>
+  </div>
+
+  <!-- 4. Social Media Marketing -->
+  <div class="jd-card card-social">
+    <div class="card-num">04</div>
+    <p class="role-tag">📱 Digital & Marketing</p>
+    <h2>Social Media<br>Marketing 🚀</h2>
+    <p class="tagline">"The algorithm is a battlefield. We need someone who knows how to make love and justice go viral."</p>
+    <div class="divider"></div>
+
+    <p class="section-label">Skills we're looking for</p>
+    <div class="pill-group">
+      <span class="pill">Instagram / LinkedIn / X</span>
+      <span class="pill">Content Calendar Planning</span>
+      <span class="pill">Canva / Adobe Express</span>
+      <span class="pill">Copywriting & Captions</span>
+      <span class="pill">Basic Analytics</span>
+      <span class="pill">Trend Awareness</span>
+    </div>
+
+    <p class="section-label">What you'll do</p>
+    <ul class="list-items">
+      <li>Create and manage a content calendar across Instagram, LinkedIn, X, and Facebook</li>
+      <li>Write compelling captions, threads, and awareness posts aligned with queer narratives</li>
+      <li>Design graphics, story templates, carousels, and infographics using Canva or similar</li>
+      <li>Monitor engagement metrics and suggest strategies to grow reach and community</li>
+      <li>Run social media campaigns for Pride Month, awareness days, and advocacy drives</li>
+      <li>Respond to community messages and manage online presence with sensitivity</li>
+    </ul>
+
+    <p class="section-label">Who should apply</p>
+    <ul class="list-items">
+      <li>Students from marketing, communications, journalism, design, or any background</li>
+      <li>Someone who lives on social media and understands what makes content hit differently</li>
+      <li>Empathetic communicator who handles sensitive community topics with care</li>
+    </ul>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-dot" style="background:var(--v)"></span> Experience Letter</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--r)"></span> Completion Certificate</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--y)"></span> Campaign Portfolio</div>
+      <div class="perk"><span class="perk-dot" style="background:var(--b)"></span> LOR on merit</div>
+    </div>
+
+    <div class="apply-strip">
+      <span>Duration: <strong>3 months</strong></span>
+      <span>Mode: <strong>Remote-first</strong></span>
+      <span>Stipend: <strong>Volunteer</strong></span>
+      <button class="apply-btn" onclick="openModal('Social Media Marketing')">Apply Now 💬</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-headline">🌈 Equal. Intersectional. Open to All.</p>
+  <p>We strongly encourage applications from LGBTQIA+ individuals, persons from marginalised communities, and allies committed to building a more equitable world.</p>
+  <br>
+  <p>All selected interns receive an <strong>Experience Letter</strong> and <strong>Completion Certificate</strong> upon successful completion. A <strong>Letter of Recommendation</strong> may be provided based on performance and contribution.</p>
+  <p class="footer-legal">
+    These are unpaid volunteer positions. No monetary compensation or stipend is provided.<br>
+    By applying, you confirm that you understand and agree to the volunteer nature of this role.
+  </p>
+</footer>
+
+<!-- ── APPLY MODAL ── -->
+<div class="modal-overlay" id="applyModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-role" id="modalRole">Applying for</p>
+    <h3>Apply Now 🌈</h3>
+
+    <div class="field-group">
+      <div>
+        <label class="field-label">Full Name *</label>
+        <input class="field-input" id="f-name" type="text" placeholder="Your full name" />
+      </div>
+      <div>
+        <label class="field-label">Phone Number *</label>
+        <input class="field-input" id="f-phone" type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div>
+        <label class="field-label">Email Address *</label>
+        <input class="field-input" id="f-email" type="email" placeholder="you@email.com" />
+      </div>
+      <div>
+        <label class="field-label">Why do you want to join? *</label>
+        <textarea class="field-textarea" id="f-intro" placeholder="Tell us a little about yourself and why this role excites you..."></textarea>
+      </div>
+    </div>
+
+    <button class="modal-submit" onclick="submitApplication()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Send via WhatsApp
+    </button>
+    <p class="modal-note">This will open WhatsApp with your details pre-filled. Tap Send to submit your application.</p>
+  </div>
+</div>
+
+<script>
+  const WA_NUMBER = '918088017561';
+
+  function openModal(role) {
+    document.getElementById('modalRole').textContent = 'Applying for: ' + role;
+    document.getElementById('applyModal').dataset.role = role;
+    document.getElementById('applyModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // clear fields
+    ['f-name','f-phone','f-email','f-intro'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  function closeModal() {
+    document.getElementById('applyModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('applyModal')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function submitApplication() {
+    const role  = document.getElementById('applyModal').dataset.role;
+    const name  = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const intro = document.getElementById('f-intro').value.trim();
+
+    if (!name || !phone || !email || !intro) {
+      alert('Please fill in all fields before submitting 🙏');
+      return;
+    }
+
+    const msg =
+`🌈 *New Internship Application — Satarangisaathi Foundation*
+
+📌 *Role:* ${role}
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+📧 *Email:* ${email}
+
+💬 *Introduction & Motivation:*
+${intro}
+
+_Sent via the internship application page._`;
+
+    const encoded = encodeURIComponent(msg);
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encoded}`, '_blank');
+    closeModal();
+  }
+</script>
+
+</body>
+</html>
